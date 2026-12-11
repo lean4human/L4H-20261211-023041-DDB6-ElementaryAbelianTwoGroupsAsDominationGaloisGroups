@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-023041-DDB6-ElementaryAbelianTwoGroupsAsDominationGaloisGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $r\\ge 1$, is there a finite simple graph $G$ whose domination polynomial $D(G,x)$ has splitting-field Galois group over $\\mathbb{Q}$ isomorphic to $(\\mathbb{Z}/2\\mathbb{Z})^r$?",
+          "title": "Elementary abelian two-groups as Galois groups of domination polynomials",
+          "value": "The problem asks whether every positive rank occurs among elementary abelian two-groups realized by domination polynomials. The source gives complete graph examples through rank three and a connected example at rank four."
+        },
+        "zh": {
+          "statement": "对每个整数 $r\\ge 1$，是否存在有限简单图 $G$，使其支配多项式 $D(G,x)$ 在 $\\mathbb{Q}$ 上的分裂域的伽罗瓦群同构于 $(\\mathbb{Z}/2\\mathbb{Z})^r$？",
+          "title": "支配多项式的伽罗瓦群能否实现任意正整数秩的初等阿贝尔二群",
+          "value": "本题问每个正整数秩的初等阿贝尔二群能否由支配多项式实现。原文给出秩一至秩三的完全图实例，并构造了秩四的连通图实例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Page 12, Section 4.2, the first sentence of Question 1.",
+        "path": "README.md",
+        "prior_credit": "Cosme-Álvarez and Zenteno pose the question. They credit Alikhani and Peng with the standard definition of the domination polynomial and note the earlier work of Arocha and Llano on enumerating dominating sets.",
+        "revision": "4eec2044267103e2b4fb37b90cf599fd0436640f",
+        "sha256": "9637b0cf8889044aa40d7cfd08362eaa74d845464243f55e66da46983d8bbe75"
+      },
+      "state": "preparing",
+      "target_digest": "01a4d8bb94140cd1a762eee582e93749e879a89ba3e3e7c8ce08f244576af677"
+    }
+  }
 }
