@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rank one is included and rank zero is excluded. A graph of order zero has polynomial one and cannot realize a positive rank.",
+      "clause": "positive-ranks-and-graph",
+      "conclusion": "For each positive rank the same existentially chosen graph supplies the polynomial used in the group isomorphism at the end of the target.",
+      "definitions": "A simple graph on Fin n represents a finite simple graph by choosing a numbering of its vertices. Relabeling preserves adjacency and subset cardinalities.",
+      "dependencies": "The order and rank are natural numbers, and the finite graph uses the Mathlib simple graph structure on the finite type of vertex labels.",
+      "hypotheses": "The lower bound on the natural rank matches the positive integer requirement. The simple graph type gives symmetric, loopless adjacency.",
+      "nonvacuity": "The positivity premise is met at rank one, and the paper gives the complete graph on three vertices as a witness at that rank.",
+      "quantifiers": "The universal natural-number rank binder precedes the positivity implication and the existential binders for graph order and graph. The witnesses can vary with the rank.",
+      "scope_and_credit": "The quantifier order follows the first sentence of Question 1 by José Luis Cosme-Álvarez and Adrián Zenteno, with one graph chosen for each given rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonempty graph the empty set fails the test. For the empty graph the test is vacuous and the empty set is the only retained subset.",
+      "clause": "dominating-subsets",
+      "conclusion": "The filter retains exactly the dominating sets in the definition at the opening of Section 4, so the sum receives precisely those indexing subsets.",
+      "definitions": "The powerset of the full finite vertex set lists each subset once. The predicate inside the filter accepts a vertex that is in the subset or has an adjacent vertex in it.",
+      "dependencies": "This clause uses the finite powerset and a classical decision for the vertex predicate, together with adjacency of the chosen simple graph.",
+      "hypotheses": "The test takes adjacency in the chosen simple graph. Symmetry gives the same neighbor relation for either order of the adjacent vertices.",
+      "nonvacuity": "The full vertex set passes the membership disjunct for every vertex, so the filter always keeps at least one subset.",
+      "quantifiers": "Every vertex is tested for each candidate subset. For a vertex outside the subset an adjacent vertex inside the subset must exist.",
+      "scope_and_credit": "The definition is that of Section 4. The introduction attributes the standard polynomial to Alikhani and Peng and names earlier counting work by Arocha and Llano.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no sets below the domination number, so using the entire filtered powerset matches the lower limit in the source. For the empty graph the sum is one.",
+      "clause": "domination-polynomial",
+      "conclusion": "The resulting rational polynomial contains all size terms of the domination polynomial. The full vertex set contributes its leading term with coefficient one.",
+      "definitions": "The contribution of a set is the indeterminate raised to its cardinality. Grouping by that cardinality gives the coefficients in the source definition.",
+      "dependencies": "The finite sum, polynomial indeterminate, and cardinality exponent implement the paper definition. No factor selection enters this calculation.",
+      "hypotheses": "The coefficients counting dominating sets are interpreted in the rationals, the base field used for the splitting field in Section 2.",
+      "nonvacuity": "The full vertex set contributes a monomial, and coefficients count sets in characteristic zero. The polynomial is therefore nonzero.",
+      "quantifiers": "This is a finite sum over all dominating subsets of the witness graph. Each retained subset occurs once and contributes at its own cardinality.",
+      "scope_and_credit": "The formula at the start of Section 4 counts dominating sets by size. This target keeps the full polynomial, including any rational linear factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For rank one the product consists of one group of order two. A rational linear factor adds no roots outside the base field, and repeated roots do not change the splitting field.",
+      "clause": "splitting-field-and-group",
+      "conclusion": "Nonempty of the group equivalence type expresses that the splitting-field group and the specified direct product are isomorphic.",
+      "definitions": "The Galois group is the group of automorphisms of the rational splitting field. Functions from the rank index to integers modulo two form the coordinatewise direct product under addition, presented multiplicatively in Lean.",
+      "dependencies": "The target uses Mathlib polynomial Galois groups, multiplicative notation for an additive group, and group equivalences. There is no proposed proof imported into the target.",
+      "hypotheses": "The rational coefficients fix the base field. The isomorphism concerns the splitting field of the full polynomial, with every irreducible factor included.",
+      "nonvacuity": "The target group is nontrivial for each admitted rank. Sections 4.1 and 4.2 provide actual low-rank examples of the requested isomorphism.",
+      "quantifiers": "After a graph is chosen for the given rank, a group equivalence is required for the polynomial of that graph at that rank.",
+      "scope_and_credit": "The first sentence of Question 1 concerns the whole domination polynomial. Proposition 6.3 discusses factors, and Corollary 3.4 concerns chromatic polynomials.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A connected graph is an admissible witness. Graphs with isolated vertices or several components are also allowed by the quantifier.",
+      "clause": "graph-connectivity-scope",
+      "conclusion": "The required group isomorphism concerns the chosen graph whether or not it is connected. The graph may therefore have any finite component structure.",
+      "definitions": "A simple graph has a symmetric, irreflexive adjacency relation. Connectedness is a separate property and is absent from the first sentence of Question 1.",
+      "dependencies": "The graph binder uses SimpleGraph without a connectedness condition. The component product formulas are results in the paper and are not hypotheses.",
+      "hypotheses": "The first sentence permits disconnected witnesses. The second sentence asks independently for a connected witness at each positive rank.",
+      "nonvacuity": "The connected examples at the first four ranks also give witnesses for the first sentence, which quantifies over a larger family of graphs.",
+      "quantifiers": "The existential graph binder ranges over every finite simple graph of any natural order. No connectedness predicate qualifies this binder.",
+      "scope_and_credit": "Cosme-Álvarez and Zenteno give the two sentences separate mathematical scopes in Question 1. Their Question 2 independently asks about connected realizations for all realizable groups.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c785e8ac73ad16274467a72b4beb4ed96790ea33984e1a097d8247212fefdce2",
+  "repository": "lean4human/L4H-20261211-023041-DDB6-ElementaryAbelianTwoGroupsAsDominationGaloisGroups",
+  "reviewer_operation": "site-review-duLZEoeF8K6r4bED9jD5CdiPM1NkUyI5Cas94B6iwVM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 4.2 on page 12 places the arbitrary-positive-rank question in the first sentence of Question 1. The next sentence explicitly strengthens it by requiring connected witnesses. The frozen statement preserves the full first sentence, including the order of rank and graph quantifiers, and fixes its affirmative direction. Section 4 on page 9 defines the domination polynomial by counts of dominating sets at each size. The filtered powerset and finite monomial sum encode those counts, including the full vertex set. Section 2 assigns the polynomial the Galois group of its splitting field over the rationals. The final group equivalence expresses the full direct product at the chosen rank. The examples through rank four and the related questions on chromatic polynomials, connectedness, and irreducible factors do not supply additional hypotheses for the first sentence.",
+  "source_digest": "9637b0cf8889044aa40d7cfd08362eaa74d845464243f55e66da46983d8bbe75",
+  "target_id": "proposition"
+}
