@@ -24,6 +24,30 @@
           "value": "本题问每个正整数秩的初等阿贝尔二群能否由支配多项式实现。原文给出秩一至秩三的完全图实例，并构造了秩四的连通图实例。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank zero is excluded. The empty graph contributes the single constant monomial one and has trivial splitting-field group, so it supplies no positive-rank witness. The paper gives rank-one examples where the group has two elements.",
+        "correspondence": {
+          "conclusion": "At each positive rank, some such graph must have a Galois group of its full domination polynomial isomorphic to the direct product of that many cyclic groups of order two.",
+          "correspondence": "The graph on Fin n represents an arbitrary finite simple graph up to relabeling. Filtering its vertex powerset implements domination, the finite sum implements the size count, and the final group equivalence compares the splitting-field group with the coordinatewise group.",
+          "definitions": "A finite subset qualifies when each vertex outside it has a neighbor in it. The polynomial is the sum of one monomial per qualifying subset. Its Galois group is the automorphism group of the splitting field over the rationals.",
+          "hypotheses": "The rank is a positive integer. A witness graph is finite and simple, and its order may depend on the rank. The first sentence permits disconnected graphs.",
+          "reviewer": "site-review-duLZEoeF8K6r4bED9jD5CdiPM1NkUyI5Cas94B6iwVM",
+          "scope": "The target is the affirmative proposition in the first sentence of Question 1. The authors separately ask for connected witnesses in the second sentence. The neighboring results on irreducible factors and chromatic polynomials have their own scopes.",
+          "source_statement": "Page 12, Section 4.2, Question 1 asks first about domination Galois realization for every positive rank. Page 9 defines the polynomial for finite simple graphs, and Section 2 defines the Galois group over the rationals."
+        },
+        "dependencies": "The target imports Mathlib and uses finite sets, simple graphs, rational polynomials, polynomial Galois groups and group equivalences. The target itself is a proposition with no imported realization theorem as a premise.",
+        "domains": "The rank and the vertex count range over natural numbers. Graph vertices have labels from Fin n, polynomial coefficients are rational, and the output group uses one copy of the additive integers modulo two for each coordinate.",
+        "evidence": {
+          "audit_sha256": "417bb5c9bc910664faf7e6a4f712518f7ab5d239687cdb350c8a11286a67d110",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c785e8ac73ad16274467a72b4beb4ed96790ea33984e1a097d8247212fefdce2"
+        },
+        "nonvacuity": "The positivity premise has witnesses at every positive rank. Every finite graph has at least its full vertex set as a dominating set. The source exhibits graph realizations in ranks one through four.",
+        "preparer": "site-publication-4eec2044267103e2b4fb37b90cf599fd0436640f",
+        "reviewer": "site-review-duLZEoeF8K6r4bED9jD5CdiPM1NkUyI5Cas94B6iwVM",
+        "source_sha256": "9637b0cf8889044aa40d7cfd08362eaa74d845464243f55e66da46983d8bbe75",
+        "target_digest": "01a4d8bb94140cd1a762eee582e93749e879a89ba3e3e7c8ce08f244576af677"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "4eec2044267103e2b4fb37b90cf599fd0436640f",
         "sha256": "9637b0cf8889044aa40d7cfd08362eaa74d845464243f55e66da46983d8bbe75"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "01a4d8bb94140cd1a762eee582e93749e879a89ba3e3e7c8ce08f244576af677"
     }
   }

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $r\\ge 1$, is there a finite simple graph $G$",
+      "id": "positive-ranks-and-graph",
+      "lean_fragment": "  exact ∀ r : ℕ, 1 ≤ r →\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S$ of the vertex set $V(G)$ is dominating if every vertex in $V(G)\\setminus S$ has a neighbor in $S$.",
+      "id": "dominating-subsets",
+      "lean_fragment": "          ((Finset.univ : Finset (Fin n)).powerset.filter\n            (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ u : Fin n, u ∈ S ∧ G.Adj u v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD(G,x)=\\sum_{\\substack{S\\subseteq V(G)\\\\ S\\text{ dominating}}}x^{|S|}.\n$$",
+      "id": "domination-polynomial",
+      "lean_fragment": "      let p : Polynomial ℚ :=\n        Finset.sum\n          ((Finset.univ : Finset (Fin n)).powerset.filter\n            (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ u : Fin n, u ∈ S ∧ G.Adj u v))\n          (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose domination polynomial $D(G,x)$ has splitting-field Galois group over $\\mathbb{Q}$ isomorphic to $(\\mathbb{Z}/2\\mathbb{Z})^r$?",
+      "id": "splitting-field-and-group",
+      "lean_fragment": "      let p : Polynomial ℚ :=\n        Finset.sum\n          ((Finset.univ : Finset (Fin n)).powerset.filter\n            (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ u : Fin n, u ∈ S ∧ G.Adj u v))\n          (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)\n      Nonempty (MulEquiv p.Gal (Multiplicative (Fin r → ZMod 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take the splitting field of this polynomial over $\\mathbb{Q}$. The graph may be disconnected.",
+      "id": "graph-connectivity-scope",
+      "lean_fragment": "  exact ∀ r : ℕ, 1 ≤ r →\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4eec2044267103e2b4fb37b90cf599fd0436640f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts dominating vertex sets by size, passes to the splitting field over the rationals of the entire polynomial, and asks for a group isomorphism with a direct product of as many cyclic groups of order two as the chosen rank.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno ask the question in the first sentence of Question 1 and give the examples in ranks one through four. They credit S. Alikhani and Y.-H. Peng with introducing the standard form of the domination polynomial and note earlier work by J. L. Arocha and B. Llano on counting dominating sets.",
+      "motivation": "The paper gives graph realizations of elementary abelian two-groups in ranks one through four and asks whether the domination polynomial realizes every positive rank. The problem tests how far the inverse Galois problem can be solved within this family of graph polynomials.",
+      "statement": "For every integer $r\\ge 1$, is there a finite simple graph $G$ whose domination polynomial $D(G,x)$ has splitting-field Galois group over $\\mathbb{Q}$ isomorphic to $(\\mathbb{Z}/2\\mathbb{Z})^r$?",
+      "title": "Elementary abelian two-groups as Galois groups of domination polynomials"
+    },
+    "zh": {
+      "contribution": "Lean 目标按支配集的大小构造支配多项式，再取整个多项式在有理数域上的分裂域。对于每个正整数秩，目标要求存在一个有限简单图，使所得伽罗瓦群同构于相应个数的二阶循环群的直积。",
+      "credit": "José Luis Cosme-Álvarez 和 Adrián Zenteno 在问题一的第一句提出本题，并给出秩一至秩四的实例。原文将通行形式的支配多项式归功于 S. Alikhani 和 Y.-H. Peng，并记载 J. L. Arocha 和 B. Llano 较早对支配集计数的工作。",
+      "motivation": "原论文给出秩一至秩四的初等阿贝尔二群的图实现，并问支配多项式能否实现每个正整数秩。这个问题检验把多项式限于图的支配多项式时，逆伽罗瓦问题在这族群中能解决到什么程度。",
+      "statement": "对每个整数 $r\\ge 1$，是否存在有限简单图 $G$，使其支配多项式 $D(G,x)$ 在 $\\mathbb{Q}$ 上的分裂域的伽罗瓦群同构于 $(\\mathbb{Z}/2\\mathbb{Z})^r$？",
+      "title": "支配多项式的伽罗瓦群能否实现任意正整数秩的初等阿贝尔二群"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-023041-DDB6-ElementaryAbelianTwoGroupsAsDominationGaloisGroups",
+  "review_scope": {
+    "boundary_cases": "Rank zero is excluded. The empty graph contributes the single constant monomial one and has trivial splitting-field group, so it supplies no positive-rank witness. The paper gives rank-one examples where the group has two elements.",
+    "correspondence": {
+      "conclusion": "At each positive rank, some such graph must have a Galois group of its full domination polynomial isomorphic to the direct product of that many cyclic groups of order two.",
+      "correspondence": "The graph on Fin n represents an arbitrary finite simple graph up to relabeling. Filtering its vertex powerset implements domination, the finite sum implements the size count, and the final group equivalence compares the splitting-field group with the coordinatewise group.",
+      "definitions": "A finite subset qualifies when each vertex outside it has a neighbor in it. The polynomial is the sum of one monomial per qualifying subset. Its Galois group is the automorphism group of the splitting field over the rationals.",
+      "hypotheses": "The rank is a positive integer. A witness graph is finite and simple, and its order may depend on the rank. The first sentence permits disconnected graphs.",
+      "reviewer": "site-review-duLZEoeF8K6r4bED9jD5CdiPM1NkUyI5Cas94B6iwVM",
+      "scope": "The target is the affirmative proposition in the first sentence of Question 1. The authors separately ask for connected witnesses in the second sentence. The neighboring results on irreducible factors and chromatic polynomials have their own scopes.",
+      "source_statement": "Page 12, Section 4.2, Question 1 asks first about domination Galois realization for every positive rank. Page 9 defines the polynomial for finite simple graphs, and Section 2 defines the Galois group over the rationals."
+    },
+    "dependencies": "The target imports Mathlib and uses finite sets, simple graphs, rational polynomials, polynomial Galois groups and group equivalences. The target itself is a proposition with no imported realization theorem as a premise.",
+    "domains": "The rank and the vertex count range over natural numbers. Graph vertices have labels from Fin n, polynomial coefficients are rational, and the output group uses one copy of the additive integers modulo two for each coordinate.",
+    "nonvacuity": "The positivity premise has witnesses at every positive rank. Every finite graph has at least its full vertex set as a dominating set. The source exhibits graph realizations in ranks one through four.",
+    "preparer": "site-publication-4eec2044267103e2b4fb37b90cf599fd0436640f",
+    "reviewer": "site-review-duLZEoeF8K6r4bED9jD5CdiPM1NkUyI5Cas94B6iwVM",
+    "source_sha256": "9637b0cf8889044aa40d7cfd08362eaa74d845464243f55e66da46983d8bbe75",
+    "target_digest": "01a4d8bb94140cd1a762eee582e93749e879a89ba3e3e7c8ce08f244576af677"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "Page 12, Section 4.2, the first sentence of Question 1.",
+    "path": "README.md",
+    "prior_credit": "Cosme-Álvarez and Zenteno pose the question. They credit Alikhani and Peng with the standard definition of the domination polynomial and note the earlier work of Arocha and Llano on enumerating dominating sets.",
+    "revision": "4eec2044267103e2b4fb37b90cf599fd0436640f",
+    "sha256": "9637b0cf8889044aa40d7cfd08362eaa74d845464243f55e66da46983d8bbe75"
+  },
+  "source_digest": "9637b0cf8889044aa40d7cfd08362eaa74d845464243f55e66da46983d8bbe75",
+  "sources": {
+    "README.md": {
+      "sha256": "9637b0cf8889044aa40d7cfd08362eaa74d845464243f55e66da46983d8bbe75"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ r : ℕ, 1 ≤ r →\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n      let p : Polynomial ℚ :=\n        Finset.sum\n          ((Finset.univ : Finset (Fin n)).powerset.filter\n            (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ u : Fin n, u ∈ S ∧ G.Adj u v))\n          (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)\n      Nonempty (MulEquiv p.Gal (Multiplicative (Fin r → ZMod 2)))\n",
+    "state": "preparing",
+    "target_digest": "01a4d8bb94140cd1a762eee582e93749e879a89ba3e3e7c8ce08f244576af677"
+  },
+  "target_id": "proposition"
+}
